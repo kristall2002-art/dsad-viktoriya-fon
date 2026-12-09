@@ -9,14 +9,17 @@
   var NS = 'http://www.w3.org/2000/svg';
   var C = { violet: '#b388eb', pink: '#ffc8dd', blue: '#8ecae6', peach: '#ffd6a5', green: '#cdeac0', rose: '#ffafcc', sun: '#ffd27a' };
   var PAL = [C.violet, C.pink, C.blue, C.peach, C.rose];
-  function svg(cls, vb, html, style) {
+  function svg(cls, vb, html, style, par) {
     var s = d.createElementNS(NS, 'svg'); s.setAttribute('viewBox', vb); s.setAttribute('class', cls); s.setAttribute('aria-hidden', 'true');
+    if (par) s.setAttribute('preserveAspectRatio', par);
     s.innerHTML = html; if (style) s.setAttribute('style', style); return s;
   }
   function layer(sec) { var b = d.createElement('div'); b.className = 'bgx'; b.setAttribute('aria-hidden', 'true'); sec.insertBefore(b, sec.firstChild); return b; }
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  var narrow = matchMedia('(max-width:700px)').matches;
   // точки по краям, чтобы не лезть под текст в середине
-  function edgeX() { return Math.random() < .5 ? rnd(2, 22) : rnd(76, 96); }
+  function edgeX() { return narrow ? (Math.random() < .5 ? rnd(0, 6) : rnd(92, 98)) : (Math.random() < .5 ? rnd(2, 22) : rnd(76, 96)); }
+  function bandY(big) { return narrow ? (Math.random() < .4 ? rnd(2, 9) : rnd(72, 86)) : rnd(4, big ? 80 : 82); }
 
   /* ---------------- НЕБО ---------------- */
   function cloud(w, t, dur, delay, op) {
@@ -51,7 +54,7 @@
       g += '<g class="fl" style="--d:' + rnd(2.8, 4.6).toFixed(1) + 's;--dl:-' + rnd(0, 3).toFixed(1) + 's"><path d="M' + x + ' ' + y + ' q-3 ' + (-h / 2) + ' 0 ' + (-h) + '" stroke="#7bbf6a" stroke-width="2.4" fill="none"/>' +
         petals + '<circle cx="' + x + '" cy="' + (y - h) + '" r="' + (r * .55).toFixed(1) + '" fill="#ffd27a"/></g>';
     }
-    return svg('meadow', '0 0 1000 100', g);
+    return svg('meadow', '0 0 1000 100', g, '', 'xMidYMax slice');
   }
   function flyAll(sec, flies) {
     var on = true, t0 = performance.now(), W = 0, H = 0;
@@ -82,7 +85,9 @@
     var flies = [], cols = [[C.violet, C.pink], [C.blue, C.peach], [C.rose, C.violet]];
     for (var k = 0; k < (big ? 3 : 2); k++) {
       var el = butterfly(cols[k][0], cols[k][1], Math.round(rnd(28, 40))); L.appendChild(el);
-      flies.push({ el: el, cx: k % 2 ? .78 : .2, cy: big ? .45 + k * .08 : .5, ax: rnd(.12, .2), ay: rnd(.18, .28), w1: rnd(.18, .3), w2: rnd(.35, .6), p: rnd(0, 6) });
+      flies.push(narrow
+        ? { el: el, cx: .5, cy: k === 1 ? .06 : .86, ax: .42, ay: .03, w1: rnd(.12, .2), w2: rnd(.5, .8), p: rnd(0, 6) }
+        : { el: el, cx: k % 2 ? .78 : .2, cy: big ? .45 + k * .08 : .5, ax: rnd(.12, .2), ay: rnd(.18, .28), w1: rnd(.18, .3), w2: rnd(.35, .6), p: rnd(0, 6) });
     }
     flyAll(sec, flies);
   }
@@ -106,7 +111,7 @@
     return svg('waves', '0 0 2000 120',
       '<path class="w" style="--d:22s" d="' + wpath(46, 22, 500) + '" fill="' + C.blue + '" opacity=".35"/>' +
       '<path class="w" style="--d:15s" d="' + wpath(66, 18, 400) + '" fill="' + C.pink + '" opacity=".5"/>' +
-      '<path class="w" style="--d:10s" d="' + wpath(86, 14, 250) + '" fill="' + C.violet + '" opacity=".45"/>');
+      '<path class="w" style="--d:10s" d="' + wpath(86, 14, 250) + '" fill="' + C.violet + '" opacity=".45"/>', '', 'none');
   }
   function zvezdy(sec, big) {
     var L = layer(sec);
@@ -117,11 +122,11 @@
     });
     var n = big ? 13 : 7;
     for (var i = 0; i < n; i++) {
-      var y = big ? rnd(4, 80) : rnd(6, 80), x = (y < 14 || y > 70) ? rnd(3, 96) : edgeX();
-      L.appendChild(star(PAL[i % PAL.length], Math.round(rnd(16, 38)), x.toFixed(1), y.toFixed(1), rnd(2.4, 4.4).toFixed(1), rnd(0, 4).toFixed(1)));
+      var y = bandY(big), x = (y < 12 || y > 70) ? rnd(3, 96) : edgeX();
+      L.appendChild(star(PAL[i % PAL.length], Math.round(rnd(16, 38) * (narrow ? .7 : 1)), x.toFixed(1), y.toFixed(1), rnd(2.4, 4.4).toFixed(1), rnd(0, 4).toFixed(1)));
     }
     for (var k = 0; k < (big ? 12 : 6); k++) {
-      var yy = rnd(4, 82), xx = (yy < 14 || yy > 70) ? rnd(3, 96) : edgeX();
+      var yy = bandY(big), xx = (yy < 12 || yy > 70) ? rnd(3, 96) : edgeX();
       L.appendChild(spark(k % 2 ? '#ffd27a' : '#fff', Math.round(rnd(9, 18)), xx.toFixed(1), yy.toFixed(1), rnd(1.8, 3.2).toFixed(1), rnd(0, 3).toFixed(1)));
     }
     L.appendChild(waves());

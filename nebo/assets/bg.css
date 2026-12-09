@@ -12,6 +12,7 @@
 [data-bg="nebo"] .hero.center{background:linear-gradient(180deg,#dff0ff 0%,#eef5ff 42%,#fbf7ff 78%)}
 [data-bg="nebo"] .cta{background:linear-gradient(180deg,#eaf4ff,#f6efff)}
 .bgx .sun{right:4%;top:6%;width:clamp(90px,11vw,170px);height:auto}
+@media (max-width:700px){.bgx .sun{right:-20px;top:4px;width:74px}}
 .bgx .sun .rays{transform-box:fill-box;transform-origin:center;animation:sunSpin 30s linear infinite}
 .bgx .sun .disc{transform-box:fill-box;transform-origin:center;animation:sunPulse 4s ease-in-out infinite}
 @keyframes sunSpin{to{transform:rotate(360deg)}}
