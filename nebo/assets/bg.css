@@ -1,0 +1,61 @@
+/* Живой фон первого экрана и блока «Приходите в гости» — два варианта:
+   body[data-bg="nebo"]   — небо: плывут облака, улыбается и вращает лучами солнце, порхают бабочки, качаются цветы на лугу;
+   body[data-bg="zvezdy"] — звёздочки: мерцают рисованные звёзды и искорки, переливаются мягкие пятна цвета,
+                            внизу бегут цветные волны, иногда пролетает падающая звезда.
+   Слой фона рисует js (assets/bg.js), без картинок и библиотек. */
+.hero,.cta{position:relative;overflow:hidden;isolation:isolate}
+.hero>.wrap,.cta>.wrap{position:relative;z-index:2}
+.bgx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgx svg{position:absolute;display:block;overflow:visible}
+
+/* ---------- НЕБО ---------- */
+[data-bg="nebo"] .hero.center{background:linear-gradient(180deg,#dff0ff 0%,#eef5ff 42%,#fbf7ff 78%)}
+[data-bg="nebo"] .cta{background:linear-gradient(180deg,#eaf4ff,#f6efff)}
+.bgx .sun{right:4%;top:6%;width:clamp(90px,11vw,170px);height:auto}
+.bgx .sun .rays{transform-box:fill-box;transform-origin:center;animation:sunSpin 30s linear infinite}
+.bgx .sun .disc{transform-box:fill-box;transform-origin:center;animation:sunPulse 4s ease-in-out infinite}
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+@keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.bgx .sun .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bgx .cloud{left:0;width:var(--w,200px);height:auto;top:var(--t,10%);opacity:var(--o,.95);
+  animation:drift var(--d,60s) linear var(--dl,0s) infinite}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+.bgx .bfly{left:0;top:0;width:var(--s,34px);height:auto;will-change:transform}
+.bgx .bfly .wl,.bgx .bfly .wr{transform-box:fill-box;animation:flap .32s ease-in-out infinite alternate}
+.bgx .bfly .wl{transform-origin:100% 50%}.bgx .bfly .wr{transform-origin:0 50%}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+.bgx .meadow{left:0;bottom:-2px;width:100%;height:clamp(54px,8vw,96px)}
+.bgx .fl{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--d,3.6s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+
+/* ---------- ЗВЁЗДОЧКИ ---------- */
+[data-bg="zvezdy"] .hero.center{background:#fbf7ff}
+[data-bg="zvezdy"] .cta{background:#f7f1ff}
+.bgx .blob{position:absolute;width:var(--sz,46vw);height:var(--sz,46vw);border-radius:50%;left:var(--x,0);top:var(--y,0);
+  background:radial-gradient(circle at 50% 50%,var(--c) 0%,transparent 66%);opacity:.75;
+  animation:blob var(--d,18s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,-4vh) scale(1.15)}100%{transform:translate(-5vw,5vh) scale(.92)}}
+.bgx .star{left:var(--x);top:var(--y);width:var(--s,26px);height:auto;transform-box:fill-box;
+  animation:twinkle var(--d,3.2s) ease-in-out var(--dl,0s) infinite}
+@keyframes twinkle{0%,100%{transform:scale(.55) rotate(-12deg);opacity:.35}50%{transform:scale(1.08) rotate(10deg);opacity:1}}
+.bgx .spark{left:var(--x);top:var(--y);width:var(--s,14px);height:auto;animation:spark var(--d,2.4s) ease-in-out var(--dl,0s) infinite}
+@keyframes spark{0%,100%{transform:scale(0);opacity:0}45%,55%{transform:scale(1) rotate(45deg);opacity:1}}
+.bgx .waves{left:0;bottom:-2px;width:200%;height:clamp(60px,9vw,120px)}
+.bgx .waves .w{animation:wave var(--d,14s) linear infinite}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.bgx .shoot{position:absolute;top:var(--y,12%);left:-10%;width:120px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#ffd6a5 60%,#fff);opacity:0;rotate:14deg;
+  animation:shoot 9s ease-in var(--dl,2s) infinite}
+.bgx .shoot::after{content:"★";position:absolute;right:-9px;top:-10px;font-size:18px;line-height:1;color:#ffc46b}
+@keyframes shoot{0%,78%{transform:translateX(0);opacity:0}80%{opacity:1}100%{transform:translateX(125vw);opacity:0}}
+
+/* текст поверх фона читается: лёгкая подложка под заголовком на телефоне */
+.hero .ctext{position:relative}
+@media (max-width:860px){.hero .ctext{text-shadow:0 0 18px rgba(251,247,255,.9)}}
+
+@media (prefers-reduced-motion:reduce){
+  .bgx *{animation:none!important}
+  .bgx .bfly,.bgx .shoot{display:none}
+}
+html[data-hc="1"] .bgx{display:none}
