@@ -60,3 +60,6 @@
   .bgx .bfly,.bgx .shoot{display:none}
 }
 html[data-hc="1"] .bgx{display:none}
+
+/* место под луг и волны, чтобы цветы и волны не заходили под кнопки */
+[data-bg] .hero.center{padding-bottom:calc(clamp(48px,7vw,96px) + clamp(40px,5vw,70px))}
