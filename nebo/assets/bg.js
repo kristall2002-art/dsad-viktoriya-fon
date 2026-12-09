@@ -81,15 +81,7 @@
     var n = big ? 5 : 3;
     for (var i = 0; i < n; i++) L.appendChild(cloud(Math.round(rnd(140, 260)), Math.round(rnd(4, big ? 52 : 60)), Math.round(rnd(55, 95)), Math.round(rnd(0, 90)), rnd(.75, .98).toFixed(2)));
     if (big) L.appendChild(meadow());
-    if (reduced) return;
-    var flies = [], cols = [[C.violet, C.pink], [C.blue, C.peach], [C.rose, C.violet]];
-    for (var k = 0; k < (big ? 3 : 2); k++) {
-      var el = butterfly(cols[k][0], cols[k][1], Math.round(rnd(28, 40))); L.appendChild(el);
-      flies.push(narrow
-        ? { el: el, cx: .5, cy: k === 1 ? .06 : .86, ax: .42, ay: .03, w1: rnd(.12, .2), w2: rnd(.5, .8), p: rnd(0, 6) }
-        : { el: el, cx: k % 2 ? .78 : .2, cy: big ? .45 + k * .08 : .5, ax: rnd(.12, .2), ay: rnd(.18, .28), w1: rnd(.18, .3), w2: rnd(.35, .6), p: rnd(0, 6) });
-    }
-    flyAll(sec, flies);
+    if (window.SKY) SKY.butterflies(L, big ? (narrow ? 3 : 5) : 3, narrow ? { min: 22, max: 30 } : {});
   }
 
   /* ---------------- ЗВЁЗДОЧКИ ---------------- */

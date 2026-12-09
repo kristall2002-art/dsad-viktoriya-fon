@@ -1,0 +1,105 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>«Виктория»: витрина анимаций — выберите номера</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../nebo/assets/fonts.css"><link rel="stylesheet" href="../nebo/assets/sky.css">
+<style>
+:root{--bg:#fbf7ff;--fg:#33224f;--muted:#76658f;--accent:#8a5cf6;--fh:'Comfortaa',system-ui,sans-serif;--fb:'Nunito',system-ui,sans-serif;--spring:cubic-bezier(.34,1.56,.64,1);--spot:179,136,235}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--fb);line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+h1{font-family:var(--fh);font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-family:var(--fh);font-size:clamp(1.25rem,2.4vw,1.7rem);margin:46px 0 6px}
+.lead{color:var(--muted);max-width:70ch;margin:0 0 8px}
+.top a{display:inline-block;margin:8px 10px 0 0;padding:12px 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-top:18px}
+.item figure{margin:0}
+.tile{height:230px;border-radius:26px;background:linear-gradient(180deg,#dff0ff 0%,#eef5ff 55%,#fbf7ff 100%);box-shadow:0 12px 30px -20px rgba(51,34,79,.5);position:relative;overflow:hidden}
+.tile.plain{background:#fbf7ff;border:2px solid #efe6ff}
+.tile.alt{background:#f3ecff}
+.num{position:absolute;left:12px;top:12px;z-index:5;min-width:38px;height:38px;padding:0 10px;border-radius:999px;background:#fff;color:var(--accent);font:800 1.15rem/38px var(--fh);text-align:center;box-shadow:0 6px 16px -8px rgba(51,34,79,.5)}
+figcaption{padding:10px 6px 0}figcaption b{font-family:var(--fh);font-size:1.05rem}figcaption span{display:block;color:var(--muted);font-size:.93rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#7bbf6a;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+/* демо элементов сайта */
+.demo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+.word{font-family:var(--fh);font-weight:700;font-size:2.6rem}.word .ch{display:inline-block}
+.minis{display:flex;gap:10px}.mini{width:70px;height:84px;border-radius:16px;background:#fff;box-shadow:0 10px 24px -14px rgba(51,34,79,.6);opacity:0;translate:0 22px;transition:opacity .7s ease var(--rvd),translate .8s var(--spring) var(--rvd)}
+.minis.in .mini{opacity:1;translate:0 0}.mini i{display:block;margin:14px auto 8px;width:30px;height:30px;border-radius:50%;background:#efe6ff}.mini b{display:block;margin:0 auto;width:44px;height:7px;border-radius:4px;background:#e2d4ff}
+.gcard{width:78%;height:130px;border-radius:22px;background:#fff;position:relative;isolation:isolate;box-shadow:0 12px 30px -18px rgba(51,34,79,.5);display:flex;flex-direction:column;justify-content:center;padding:0 22px;transition:scale .38s var(--spring)}
+.gcard::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),rgba(var(--spot),.35),rgba(255,200,221,.25) 40%,transparent 72%)}
+.gcard h4{margin:0;font-family:var(--fh)}.gcard p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.icos{display:flex;gap:16px}.ico{width:62px;height:62px;border-radius:50%;background:#efe6ff;color:var(--accent);display:grid;place-items:center;animation:icoW 3.2s ease-in-out infinite}
+.ico:nth-child(2){animation-delay:.5s}.ico:nth-child(3){animation-delay:1s}.ico svg{width:30px;height:30px}
+@keyframes icoW{0%,70%,100%{transform:rotate(0) scale(1)}76%{transform:rotate(-14deg) scale(1.12)}82%{transform:rotate(12deg) scale(1.12)}88%{transform:rotate(-5deg)}}
+.btn{display:inline-flex;padding:14px 26px;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;border:0;font:inherit;font-weight:800;animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(var(--spot),0)}50%{box-shadow:0 0 0 12px rgba(var(--spot),.22)}}
+.cnt{display:flex;gap:18px;text-align:center}.cnt b{display:block;font-family:var(--fh);font-size:2.2rem;color:var(--accent);line-height:1.1}.cnt span{font-size:.85rem;color:var(--muted)}
+.uh{font-family:var(--fh);font-size:1.7rem;font-weight:700;position:relative;padding-bottom:14px}
+.uh svg{position:absolute;left:0;bottom:0;width:100%;height:16px}.uh path{stroke-dasharray:1;stroke-dashoffset:1;animation:uDraw 4.5s ease-in-out infinite}
+@keyframes uDraw{0%{stroke-dashoffset:1}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.secs{position:absolute;inset:0}.secs .s1{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,#dff0ff,#eef5ff)}.secs .s1 b{position:absolute;left:66px;top:18px;font-family:var(--fh)}
+.secs .s2{position:absolute;left:0;right:0;bottom:0;height:40%;background:#fbf7ff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<h1>«Виктория»: витрина анимаций</h1>
+<p class="lead">Всё в стиле варианта «Небо». Напишите номера, которые нравятся: выбранное положу на фон всех страниц сайта. Каждая анимация — под своим номером, можно брать любые сочетания.</p>
+<div class="top"><a href="../nebo/">Открыть «Небо» целиком</a></div>
+<h2>Фон: что может двигаться позади текста</h2>
+<div class="grid" id="g1"></div>
+<h2>По сайту: движение блоков и надписей</h2>
+<p class="lead">Отмеченные «уже стоят» есть на «Небе» сейчас, остальные — новые.</p>
+<div class="grid" id="g2"></div>
+</div>
+<script src="../nebo/assets/sky.js"></script>
+<script>
+(function(){
+  var d=document;
+  function item(grid,n,title,text,cls,make,tag){
+    var it=d.createElement('div');it.className='item';
+    it.innerHTML='<figure><div class="tile '+(cls||'')+'"><span class="num">'+n+'</span></div><figcaption><b>'+n+'. '+title+'</b>'+(tag?'<span class="tag" style="display:inline-block">'+tag+'</span>':'')+'<span>'+text+'</span></figcaption></figure>';
+    d.getElementById(grid).appendChild(it);make(it.querySelector('.tile'));
+  }
+  var S=window.SKY;
+  item('g1',1,'Бабочки','Летают сами по себе: каждая своим путём, то быстрее, то планирует, то зависает.','',function(t){S.butterflies(t,4)});
+  item('g1',2,'Облака','Медленно плывут по небу с разной скоростью.','',function(t){S.clouds(t,4,{min:90,max:170,top0:4,top1:60})});
+  item('g1',3,'Солнышко','Улыбается, моргает, лучи медленно вращаются.','',function(t){S.sun(t,{style:'--w:120px;right:50%;top:50%;translate:50% -50%'})});
+  item('g1',4,'Луг с цветами','Внизу экрана, цветы покачиваются на ветру.','',function(t){S.meadow(t,{style:'--h:110px'})});
+  item('g1',5,'Птички','Стайка пролетает по небу и машет крыльями.','',function(t){S.birds(t,4,{top:30,dur:12})});
+  item('g1',6,'Мыльные пузыри','Поднимаются, покачиваются и лопаются.','',function(t){S.bubbles(t,9)});
+  item('g1',7,'Божья коровка','Ползёт по низу экрана, иногда раскрывает крылышки.','',function(t){S.meadow(t,{style:'--h:60px'});S.ladybug(t)});
+  item('g1',8,'Пушинки одуванчика','Летят по ветру снизу вверх.','',function(t){S.seeds(t,8)});
+  item('g1',9,'Лепестки','Падают и кружатся, весенний вариант.','',function(t){S.leaves(t,10,{petals:true})});
+  item('g1',10,'Листики','Падают и кружатся, летний или осенний вариант.','',function(t){S.leaves(t,10)});
+  item('g1',11,'Воздушный змей','Покачивается в небе, хвост с бантиками вьётся.','',function(t){S.kite(t,{style:'--w:80px;left:50%;top:6%;translate:-50% 0'})});
+  item('g1',12,'Радуга','Сама рисуется по дуге, держится и снова появляется.','',function(t){S.rainbow(t,{style:'--w:260px'})});
+  item('g1',13,'Пчёлка','Летает восьмёркой и жужжит крылышками.','',function(t){S.meadow(t,{style:'--h:60px'});S.bee(t)});
+  item('g1',14,'Бумажный самолётик','Пролетает через экран и делает петлю.','',function(t){S.plane(t)});
+  item('g1',15,'Снежинки','Зимний вариант: падают и кружатся.','',function(t){t.style.background='linear-gradient(180deg,#cfe3fb,#eef5ff)';S.snow(t,16)});
+  item('g1',16,'Искорки','Мерцают звёздочки и блёстки.','',function(t){S.stars(t,14)});
+  item('g1',17,'Фигурки по краям страниц','Кружочки, звёздочки и волнистые линии плавают по полям всех страниц, не мешая тексту.','plain',function(t){S.shapes(t,12,{edges:false})});
+  item('g1',18,'Волна между блоками','Мягкая волна-луг вместо прямой границы между разделами страницы.','plain',function(t){t.innerHTML+='<div class="secs"><div class="s1"><b>Раздел</b></div></div>';var w=d.createElement('div');w.style.cssText='position:absolute;left:0;right:0;top:calc(60% - 40px);height:60px;overflow:hidden';t.appendChild(w);S.waves(w,{style:'--h:60px'})});
+
+  // элементы сайта
+  item('g2',19,'Влетающие буквы','Название сада собирается из букв, которые прилетают по одной.','plain',function(t){
+    t.innerHTML+='<div class="demo"><div class="word" aria-label="Виктория">Виктория</div></div>';var w=t.querySelector('.word'),txt=w.textContent;
+    function go(){w.textContent='';Array.prototype.forEach.call(txt,function(c,i){var s=d.createElement('span');s.className='ch';s.textContent=c;w.appendChild(s);
+      if(!s.animate)return;var r=function(a,b){return a+Math.random()*(b-a)};
+      s.animate([{transform:'translate('+r(-120,120)+'px,'+r(-80,80)+'px) rotate('+r(-70,70)+'deg) scale(2.2)',opacity:0,filter:'blur(8px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:1000,delay:120+i*90,easing:'cubic-bezier(.19,1,.22,1)',fill:'backwards'})})}
+    go();setInterval(go,5500)},'уже стоит');
+  item('g2',20,'Всплывающие блоки','Карточки и разделы появляются по очереди, когда до них долистали.','plain',function(t){
+    t.innerHTML+='<div class="demo"><div class="minis">'+[0,1,2].map(function(i){return '<div class="mini" style="--rvd:'+(i*120)+'ms"><i></i><b></b></div>'}).join('')+'</div></div>';
+    var m=t.querySelector('.minis');function go(){m.classList.remove('in');setTimeout(function(){m.classList.add('in')},500)}go();setInterval(go,4200)},'уже стоит');
+  item('g2',21,'Пятно света на карточках','За курсором по карточке идёт мягкое пятно, на телефоне вспыхивает при касании.','alt',function(t){
+    t.innerHTML+='<div class="demo"><div class="gcard"><h4>Маленькие группы</h4><p>Проведите по карточке</p></div></div>';var c=t.querySelector('.gcard'),hand=0;
+    c.addEventListener('pointermove',function(e){hand=Date.now();var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)/r.width*100+'%');c.style.setProperty('--y',(e.clientY-r.top)/r.height*100+'%');c.style.scale='1.04'});
+    c.addEventListener('pointerleave',function(){c.style.scale='1'});
+    (function auto(ts){if(Date.now()-hand>2500){var s=(ts||0)/1000;c.style.setProperty('--x',(50+40*Math.sin(s*1.1))+'%');c.style.setProperty('--y',(50+35*Math.sin(s*1.7))+'%')}requestAnimationFrame(auto)})()},'уже стоит');
+  item('g2',22,'Иконки оживают','Значки преимуществ выпрыгивают и время от времени покачиваются.','plain',function(t){
+    var ic=['<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>','<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>','<path d="M4 10l8-6 8 6v10H4z"/><path d="M10 20v-6h4v6"/>'];
+    t.innerHTML+='<div class="demo"><div class="icos">'+ic.map(function(p){return '<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg></div>'}).join('')+'</div></div>'},'уже стоит');
+  item('g2',23,'Кнопка «дышит»','Вокруг главной кнопки записи мягко расходится свечение.','plain',function(t){t.innerHTML+='<div class="demo"><button class="btn" type="button">Записаться на экскурсию</button></div>'},'уже стоит');
+  item('g2',24,'Счётчики','Цифры о саде набегают от нуля, когда блок появляется на экране.','plain',function(t){
+    t.innerHTML+='<div class="demo"><div class="cnt"><div><b data-n="2017">0</b><span>год открытия</span></div><div><b data-n="5">0</b><span>групп</span></div><div><b data-n="15">0</b><span>детей в группе</span></div></div></div>';
+    var bs=t.querySelectorAll('[data-n]');function go(){var t0=performance.now();(function f(now){var p=Math.min(1,(now-t0)/1600),e=1-Math.pow(1-p,3);bs.forEach(function(b){b.textContent=Math.round(+b.dataset.n*e)});if(p<1)requestAnimationFrame(f)})(t0)}go();setInterval(go,5000)});
+  item('g2',25,'Рисованное подчёркивание','Под заголовками разделов сама рисуется волнистая линия.','plain',function(t){
+    t.innerHTML+='<div class="demo"><div class="uh">Наши группы<svg viewBox="0 0 200 16" preserveAspectRatio="none"><path pathLength="1" d="M2 9 Q20 1 38 9 T74 9 T110 9 T146 9 T182 9 T198 8" fill="none" stroke="#b388eb" stroke-width="4" stroke-linecap="round"/></svg></div></div>'});
+})();
+</script></body></html>
