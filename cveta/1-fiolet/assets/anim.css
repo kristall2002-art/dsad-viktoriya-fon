@@ -1,0 +1,72 @@
+/* Анимации сайта детсада (по приёмам сайтов автошкол, без библиотек):
+   1) блоки всплывают по очереди при входе на экран (.rv → .in);
+   2) карточки: пятно света за курсором и мягкий «прыжок», на телефоне — вспышка и подпрыгивание при касании;
+   3) буквы названия сада влетают по одной (.hw .ch);
+   4) иконки преимуществ выпрыгивают с отскоком и покачиваются;
+   5) живые иллюстрации: плывут облака, качаются деревья, крутится солнце, мерцают окна домика;
+   Всё выключается, если в устройстве включено «уменьшить движение». */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--spot:179,136,235}
+
+/* 1. появление при входе на экран */
+html.js .rv{opacity:0;translate:0 22px;transition:opacity .7s ease var(--rvd,0ms),translate .8s var(--spring) var(--rvd,0ms)}
+html.js .rv.in{opacity:1;translate:0 0}
+.rv{--rvd:calc(var(--i,0) * 90ms)}
+
+/* 2. карточки: пятно света и прыжок */
+.glow{position:relative;isolation:isolate;--hov:1.035;transition:scale .38s var(--spring),box-shadow .32s ease}
+.glow.rv{transition:opacity .7s ease var(--rvd,0ms),translate .8s var(--spring) var(--rvd,0ms),scale .38s var(--spring),box-shadow .32s ease}
+.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(300px circle at var(--x,50%) var(--y,50%),rgba(var(--spot),.32),rgba(var(--spot2,255,200,221),.22) 40%,transparent 72%);
+  opacity:0;transition:opacity .35s ease}
+.glow.lit::before{opacity:1}
+@media (hover:hover) and (pointer:fine){
+  .glow:hover{scale:var(--hov);z-index:6;box-shadow:0 26px 50px -22px rgba(var(--shd,90,50,160),.45),0 0 30px rgba(var(--spot),.25)}
+}
+.glow.tap{animation:glowTap .62s var(--spring)}
+.glow.tap::before{animation:spotFlash .62s ease-out}
+@keyframes glowTap{0%{scale:1}38%{scale:var(--tap,1.045)}100%{scale:1}}
+@keyframes spotFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+
+/* кнопки: лёгкое «дыхание» главной кнопки и пружина при наведении */
+.btn{transition:transform .3s var(--spring),box-shadow .3s ease}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 28px -12px rgba(var(--spot),.9)}}
+.btn:active{transform:scale(.96)}
+.btn.breathe:not(.ghost){animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(var(--spot),.0)}50%{box-shadow:0 0 0 10px rgba(var(--spot),.18)}}
+
+/* 3. буквы названия влетают по одной */
+html.js .hw{opacity:0;animation:hwSafe .01s linear 6s forwards}
+html.js .hw.in{opacity:1}
+@keyframes hwSafe{to{opacity:1}}
+.hw .ch,.hw .wd{display:inline-block}.hw .wd{white-space:nowrap}
+
+/* 4. иконки преимуществ */
+.feat .ico{transition:transform .3s var(--spring)}
+html.js .feat.rv .ico{scale:.2;rotate:-25deg;transition:scale .7s var(--spring) calc(var(--rvd,0ms) + 180ms),rotate .7s var(--spring) calc(var(--rvd,0ms) + 180ms)}
+html.js .feat.rv.in .ico{scale:1;rotate:0deg}
+.feat.in .ico{animation:icoWiggle 4.8s ease-in-out calc(var(--i,0) * .6s + 1.4s) infinite}
+@keyframes icoWiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-12deg) scale(1.08)}92%{transform:rotate(10deg) scale(1.08)}95%{transform:rotate(-5deg)}}
+
+/* 5. живые иллюстрации (группы помечает скрипт) */
+.ill .a-cloud{animation:cloud 14s ease-in-out infinite alternate}
+.ill .a-cloud.b{animation-duration:18s;animation-direction:alternate-reverse}
+@keyframes cloud{from{transform:translateX(-26px)}to{transform:translateX(34px)}}
+.ill .a-sun{transform-box:fill-box;transform-origin:center;animation:sun 22s linear infinite}
+@keyframes sun{to{transform:rotate(360deg)}}
+.ill .a-tree{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.6s ease-in-out infinite alternate}
+.ill .a-tree.b{animation-duration:5.4s;animation-delay:-1.2s}
+@keyframes sway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+.ill .a-win{animation:win 3.6s ease-in-out infinite}
+.ill .a-win.b{animation-delay:-1.8s}
+@keyframes win{0%,100%{fill:#fff7d6}50%{fill:#ffe9a8}}
+.ill .a-flower{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite alternate}
+
+/* без анимаций, если человек так просит */
+@media (prefers-reduced-motion:reduce){
+  html.js .rv,html.js .feat.rv .ico{opacity:1;translate:0 0;scale:1;rotate:0deg;transition:none}
+  .glow,.glow.rv,.btn{transition:none}
+  .btn.breathe,.feat.in .ico,.ill [class^="a-"],.ill [class*=" a-"]{animation:none}
+  html.js .hw{opacity:1;animation:none}
+}
+html[data-hc="1"] .glow::before{display:none}
+html[data-hc="1"] .hw{opacity:1!important}
